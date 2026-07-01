@@ -18,6 +18,7 @@ def search_songs(query: str) -> list[dict]:
                 Song.artist.ilike(f"%{query}%"),
             )
         )
+        .distinct()
         .all()
     )
     return [song.to_dict() for song in results]
