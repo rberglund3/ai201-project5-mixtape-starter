@@ -36,7 +36,7 @@ def update_listening_streak(user: User, now: datetime) -> None:
     days_since_last = (today - last_date).days
     if days_since_last == 0:
         return
-    elif days_since_last == 1 and today.weekday() != 6:
+    elif days_since_last == 1:
         user.listening_streak += 1
     else:
         user.listening_streak = 1
